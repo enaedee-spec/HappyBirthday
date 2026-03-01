@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Birthday Card</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- COVER PAGE -->
+  <div class="card" id="cover-page">
+    <h2><span id="cover-type"></span></h2>
+    <p style="margin-bottom: 40px; color: #F56CA4;">— From your love</p>
+    <button onclick="showPage('pin-page')">Open 💖</button>
+  </div>
+
+  <!-- PIN PAGE -->
+  <div class="card" id="pin-page" style="display:none;">
+    <h2>Enter PIN 💗</h2>
+    <input type="password" id="pin-input" maxlength="4" autocomplete="off" />
+    <div class="pin-buttons"></div>
+    <button onclick="submitPin()">Submit 💗</button>
+    <p id="pin-status" style="color: #F56CA4;"></p>
+  </div>
+
+  <!-- GAME PAGE -->
+  <div class="card" id="game-page" style="display:none;">
+    <h2>Catch 5 Hearts 💕</h2>
+    <p>Score: <span id="score">0 / 5</span></p>
+    <div id="gameArea"></div>
+    <button id="game-next-btn" style="display:none;" onclick="showPage('wish-page')">Next 💗</button>
+  </div>
+
+  <!-- WISH PAGE -->
+  <div class="card" id="wish-page" style="display:none;">
+    <h2><span id="wish-type"></span></h2>
+    <div id="wish-full" style="margin-top:24px; font-size:1.05em; line-height:1.6;"></div>
+    <button style="margin-top:30px;" onclick="showPage('memory-page')">Next 💗</button>
+  </div>
+
+  <!-- MEMORIES VIDEO PAGE -->
+  <div class="card" id="memory-page" style="display:none;">
+    <h2>Our Memories 🥰✨</h2>
+    <div style="margin-top:18px;">
+      <!-- Change the src below to your actual video filename! -->
+      <video controls width="340" height="200"
+        style="border-radius:16px; box-shadow:0 4px 12px rgba(245,108,164,0.10); background:#f8f8fb;">
+        <source src="memories.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <button style="margin-top:28px;" onclick="showPage('closure-page')">Next 💗</button>
+  </div>
+
+  <!-- CLOSURE PAGE -->
+  <div class="card" id="closure-page" style="display:none; position:relative;">
+    <h2>Thank You For Everything 💖</h2>
+    <p id="closure-message" style="margin-top:24px; font-size:1.08em; line-height:1.7; min-height:140px;"></p>
+    <div id="floating-emojis"></div>
+    <div style="margin-top:34px; color: #F56CA4; font-weight:bold; font-size:1.14em;">
+      —With all my love,<br>Atul 💗
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
